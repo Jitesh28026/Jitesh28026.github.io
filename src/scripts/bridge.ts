@@ -23,7 +23,10 @@ if (scene) {
   const STARTS = stages.map((s) => s.start);
   const TITLES = stages.map((s) => s.title);
   const LAST = stages.length - 1;
+  // Captions can outnumber stages (a stage may hold a second beat), so each
+  // caption carries its own start.
   const captions = Array.from(document.querySelectorAll<HTMLElement>('.br-stage'));
+  const CAPTION_STARTS = captions.map((c) => Number(c.dataset.start ?? 0));
   const num = document.querySelector<HTMLElement>('[data-sheetnum]');
   const title = document.querySelector<HTMLElement>('[data-sheettitle]');
   const name = document.querySelector<HTMLElement>('[data-sheetname]');
@@ -39,7 +42,7 @@ if (scene) {
   const nums = (s: string | undefined): number[] => (s ?? '').trim().split(/\s+/).map(Number);
 
   interface Timed {
-    el: SVGElement;
+    el: SVGElement | HTMLElement;
     w: number[];
   }
   interface Fade extends Timed {
@@ -84,7 +87,10 @@ if (scene) {
     return { el: target, w: nums(el.dataset.draw) };
   });
   // data-out alone (no data-fade) dims a group whose parts draw themselves in.
-  const fades: Fade[] = Array.from(document.querySelectorAll<SVGElement>('[data-fade], [data-out]')).map((el) => ({
+  // Caption copy can fade too, so this takes HTML as well as SVG.
+  const fades: Fade[] = Array.from(
+    document.querySelectorAll<SVGElement | HTMLElement>('[data-fade], [data-out]'),
+  ).map((el) => ({
     el,
     w: el.dataset.fade ? nums(el.dataset.fade) : [-2, -1],
     o: el.dataset.out ? nums(el.dataset.out) : null,
@@ -98,10 +104,15 @@ if (scene) {
   const at = (w: number[], i: number): number => w[i] ?? 0;
 
   let active = -1;
+  let activeCaption = -1;
+  const setCaption = (i: number): void => {
+    if (i === activeCaption) return;
+    activeCaption = i;
+    captions.forEach((s, k) => s.classList.toggle('is-active', k === i));
+  };
   const setStage = (i: number): void => {
     if (i === active) return;
     active = i;
-    captions.forEach((s, k) => s.classList.toggle('is-active', k === i));
     const t = TITLES[i] ?? '';
     if (num) num.textContent = `${i + 1} of ${stages.length}`;
     if (title) title.textContent = t;
@@ -148,6 +159,11 @@ if (scene) {
       if (p >= v) s = i;
     });
     setStage(s);
+    let cap = 0;
+    CAPTION_STARTS.forEach((v, i) => {
+      if (p >= v) cap = i;
+    });
+    setCaption(cap);
   };
 
   if (reduced) {

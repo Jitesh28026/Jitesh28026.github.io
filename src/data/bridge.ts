@@ -3,6 +3,15 @@
 // scene) at which the stage's caption takes over; the drawing timings
 // themselves live as data-draw / data-fade attributes in BridgeScene.astro.
 
+// A second caption inside a stage: same sheet, same label. Its heading takes
+// over at `start`; the copy follows, fading in across `copyIn`.
+export interface BridgeBeat {
+  heading: string;
+  copy: string;
+  start: number;
+  copyIn: [number, number];
+}
+
 export interface BridgeStage {
   n: string;
   label: string;
@@ -11,6 +20,7 @@ export interface BridgeStage {
   headingMuted?: string;
   copy: string;
   start: number;
+  then?: BridgeBeat;
 }
 
 export const stages: BridgeStage[] = [
@@ -46,6 +56,12 @@ export const stages: BridgeStage[] = [
     heading: 'Design is the crossing.',
     copy: 'Not just defining where people want to go, but figuring out how to make it possible.',
     start: 0.74,
+    then: {
+      heading: 'No two crossings are the same.',
+      copy: 'The people, the context and the constraints shape the way forward.',
+      start: 0.815,
+      copyIn: [0.835, 0.855],
+    },
   },
   {
     n: '05',

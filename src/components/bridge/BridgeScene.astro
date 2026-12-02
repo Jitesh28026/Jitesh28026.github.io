@@ -8,6 +8,22 @@ import { stages, titleBlockBefore, titleBlockAfter } from '../../data/bridge';
 
 const total = stages.length;
 const first = stages[0];
+
+// One caption per stage, plus a second beat where a stage has one. The
+// script shows whichever caption's start the scroll has passed.
+interface Caption {
+  label: string;
+  heading: string;
+  headingMuted?: string;
+  copy: string;
+  start: number;
+  copyIn?: [number, number];
+}
+const captions: Caption[] = stages.flatMap((s) => {
+  const label = `/ ${s.n} ${s.label}`;
+  const main: Caption = { label, heading: s.heading, headingMuted: s.headingMuted, copy: s.copy, start: s.start };
+  return s.then ? [main, { label, ...s.then }] : [main];
+});
 ---
 
 <a class="skip" href="#after">Skip the drawing</a>
@@ -24,6 +40,7 @@ const first = stages[0];
             <mask id="br-eband" maskUnits="userSpaceOnUse" x="-900" y="100" width="3000" height="800"><path d="M-900 230H360L384 262L398 340L410 420L412 440C480 520 720 520 788 440L790 420L802 340L816 262L840 230H2100" fill="none" stroke="#fff" stroke-width="110"/></mask>
             <pattern id="br-ec" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8M0 0H8" stroke="#9b958a" stroke-width=".7"/></pattern>
             <pattern id="br-es" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#6f6a61"/><circle cx="6.5" cy="6.5" r=".9" fill="#6f6a61"/></pattern>
+            <filter id="br-eglow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="5"/><feComponentTransfer><feFuncA type="linear" slope="2.4"/></feComponentTransfer></filter>
           </defs>
           <g class="cam">
             <g clip-path="url(#br-eland)" mask="url(#br-eband)" data-fade=".06 .14"><rect x="-900" y="200" width="3000" height="600" fill="url(#br-eh)"/></g>
@@ -61,8 +78,9 @@ const first = stages[0];
               <path class="cons" d="M362 411L402 366Q600 144 798 366L838 411" data-draw=".38 .44"/>
             </g>
 
-            <!-- the bridge -->
-            <g>
+            <!-- the bridge, with a blurred copy of itself behind it that glows on the last sheet, as the crossing is made -->
+            <use href="#br-ebridge" filter="url(#br-eglow)" data-fade=".88 .91"/>
+            <g id="br-ebridge">
               <path class="bld light" d="M404 350L404 386L364 398L350 354Z" data-draw=".42 .5"/>
               <path class="bld light" d="M796 350L796 386L836 398L850 354Z" data-draw=".42 .5"/>
               <path d="M404 350L404 386L364 398L350 354ZM796 350L796 386L836 398L850 354Z" fill="url(#br-ec)" data-fade=".48 .54"/>
@@ -91,6 +109,21 @@ const first = stages[0];
             <text class="dsg" x="600" y="352" text-anchor="middle" data-fade=".76 .82">DESIGN</text>
             <path class="thin" d="M600 330V266" style="stroke:#c8a96e" data-draw=".77 .83"/>
 
+            <!-- what shaped this crossing -->
+            <g class="ann" data-out=".89 .95 .45">
+              <path class="thin" d="M420 214L330 182H270" data-draw=".82 .845"/>
+              <text class="lbl pt" x="264" y="187" text-anchor="end" data-fade=".835 .85">PEOPLE</text>
+              <text class="lbl note" x="264" y="206" text-anchor="end" data-fade=".84 .86">who it is for</text>
+
+              <path class="thin" d="M810 292L900 400H932" data-draw=".825 .85"/>
+              <text class="lbl pt" x="940" y="405" data-fade=".84 .855">CONTEXT</text>
+              <text class="lbl note" x="940" y="425" data-fade=".845 .865">this ground, this river</text>
+
+              <path class="thin" d="M366 396L320 540H246" data-draw=".83 .855"/>
+              <text class="lbl pt" x="240" y="545" text-anchor="end" data-fade=".845 .86">CONSTRAINTS</text>
+              <text class="lbl note" x="240" y="565" text-anchor="end" data-fade=".85 .87">what it has to work within</text>
+            </g>
+
             <path class="trail" d="M344 216H344" stroke="#c8a96e" stroke-width="1.4" fill="none" opacity="0"/>
             <circle class="trav" cx="344" cy="216" r="4.5" fill="#c8a96e" opacity="0"/>
 
@@ -117,6 +150,7 @@ const first = stages[0];
             <mask id="br-pband" maskUnits="userSpaceOnUse" x="-300" y="-200" width="1000" height="1100"><path d="M-300 172C-200 182 -80 166 0 176C70 168 130 184 200 178S330 170 400 180C500 190 600 168 700 176M-300 404C-200 396 -80 410 0 402C80 410 140 396 200 402S320 410 400 398C500 390 600 408 700 400" fill="none" stroke="#fff" stroke-width="64"/></mask>
             <pattern id="br-pc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#9b958a" stroke-width=".6"/></pattern>
             <pattern id="br-ps" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#6f6a61"/><circle cx="6" cy="6" r=".8" fill="#6f6a61"/></pattern>
+            <filter id="br-pglow" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="3.5"/><feComponentTransfer><feFuncA type="linear" slope="2.4"/></feComponentTransfer></filter>
           </defs>
           <g class="cam">
             <g clip-path="url(#br-pland)" mask="url(#br-pband)" data-fade=".06 .14"><rect x="-300" y="-100" width="1000" height="800" fill="url(#br-ph)"/></g>
@@ -147,7 +181,8 @@ const first = stages[0];
               <path class="cons" d="M200 80V520M140 178H260M140 402H260" data-draw=".36 .42"/>
             </g>
 
-            <g>
+            <use href="#br-pbridge" filter="url(#br-pglow)" data-fade=".88 .91"/>
+            <g id="br-pbridge">
               <path class="bld light" d="M180 160H220V194H180Z" data-draw=".42 .5"/>
               <path class="bld light" d="M180 386H220V420H180Z" data-draw=".42 .5"/>
               <path d="M180 160H220V194H180ZM180 386H220V420H180Z" fill="url(#br-pc)" data-fade=".48 .54"/>
@@ -160,6 +195,15 @@ const first = stages[0];
             </g>
 
             <text class="dsg" x="228" y="226" data-fade=".76 .82">DESIGN</text>
+
+            <g class="ann" data-out=".89 .95 .45">
+              <path class="thin" d="M216 150L246 128H270" data-draw=".82 .845"/>
+              <text class="lbl pt" x="276" y="133" data-fade=".835 .85">PEOPLE</text>
+              <path class="thin" d="M296 401L306 432H326" data-draw=".825 .85"/>
+              <text class="lbl pt" x="332" y="437" data-fade=".84 .855">CONTEXT</text>
+              <path class="thin" d="M180 412L150 436H130" data-draw=".83 .855"/>
+              <text class="lbl pt" x="124" y="441" text-anchor="end" data-fade=".845 .86">CONSTRAINTS</text>
+            </g>
 
             <path class="trail" d="M200 136V136" stroke="#c8a96e" stroke-width="1.4" fill="none" opacity="0"/>
             <circle class="trav" cx="200" cy="136" r="4" fill="#c8a96e" opacity="0"/>
@@ -180,15 +224,15 @@ const first = stages[0];
       <div class="foot">
         <div>
           <ol class="stages">
-            {stages.map((s, i) => {
+            {captions.map((s, i) => {
               const Tag = i === 0 ? 'h1' : 'h2';
               return (
-                <li class:list={['br-stage', { 'is-active': i === 0 }]}>
-                  <span class="br-label">/ {s.n} {s.label}</span>
+                <li class:list={['br-stage', { 'is-active': i === 0 }]} data-start={s.start}>
+                  <span class="br-label">{s.label}</span>
                   <Tag id={i === 0 ? 't0' : undefined} class="br-heading">
                     {s.heading}{s.headingMuted && ' '}{s.headingMuted && <span class="br-muted">{s.headingMuted}</span>}
                   </Tag>
-                  <p>{s.copy}</p>
+                  <p data-fade={s.copyIn?.join(' ')}>{s.copy}</p>
                   {i === 0 && <span class="cue" aria-hidden="true"><i></i>Scroll to build it</span>}
                 </li>
               );
