@@ -1,0 +1,299 @@
+---
+// Homepage Playground: live side projects built with AI, after the case
+// studies. Each card shows a still poster, what the thing is, the call
+// Jitesh made on it and a short tool credit. A 5 second muted clip fades in
+// over the poster: on hover or focus where there is a mouse, once when the
+// card scrolls into view on touch. Reduced motion keeps the poster only.
+import { Image } from 'astro:assets';
+import { builds } from '../data/playground';
+---
+
+<section class="playground-section" id="playground">
+  <div class="section-container">
+    <div class="playground-header reveal">
+      <div class="section-label">/ PLAYGROUND</div>
+      <h2 class="section-heading">
+        Built <span class="muted">after hours.</span>
+      </h2>
+      <p class="playground-sub">
+        Things I made with AI and then argued with until they felt right. Not slop, hopefully.
+      </p>
+    </div>
+
+    <ul class="builds">
+      {builds.map((b) => (
+        <li class="build reveal">
+          <div class="build-poster">
+            <Image
+              src={b.poster}
+              alt={b.posterAlt}
+              widths={[400, 800, 1200]}
+              sizes="(max-width: 900px) 100vw, 400px"
+              loading="lazy"
+              decoding="async"
+              style={b.focus ? `object-position: ${b.focus};` : undefined}
+            />
+            <video
+              class="build-clip"
+              src={b.clip}
+              muted
+              playsinline
+              preload="none"
+              disablepictureinpicture
+              aria-hidden="true"
+              tabindex="-1"
+            ></video>
+          </div>
+          <div class="build-body">
+            <div class="build-meta">
+              <span>{b.date}</span>
+              <span aria-hidden="true">·</span>
+              <span>{b.tools}</span>
+            </div>
+            <h3 class="build-title">
+              <a href={b.href} class="build-link">{b.title}</a>
+            </h3>
+            <p class="build-what">{b.what}</p>
+            <p class="build-decided">{b.decided}</p>
+            <span class="build-cta" aria-hidden="true">{b.cta} <span class="build-arrow">→</span></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .playground-header {
+    margin-bottom: 3rem;
+  }
+
+  .playground-sub {
+    max-width: 52ch;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .builds {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* The title link stretches over the whole card, so the card is one
+     click target and one tab stop. */
+  .build {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-muted);
+    background: var(--surface);
+    transition: border-color 0.35s ease, transform 0.35s ease;
+  }
+
+  .build:hover,
+  .build:focus-within {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .build-poster {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-muted);
+    background: #0d0d0d;
+  }
+
+  .build-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .build-poster {
+    position: relative;
+  }
+
+  .build-clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .build-clip.is-playing {
+    opacity: 1;
+  }
+
+  .build:hover .build-poster img {
+    transform: scale(1.03);
+  }
+
+  .build-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px 22px 24px;
+  }
+
+  .build-meta {
+    display: flex;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+
+  .build-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .build-link {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .build-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .build-link:focus-visible {
+    outline: none;
+  }
+
+  .build:focus-within {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .build-what {
+    color: var(--text-primary);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .build-decided {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .build-cta {
+    margin-top: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .build-arrow {
+    display: inline-block;
+    transition: transform 0.35s ease;
+  }
+
+  .build:hover .build-arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 900px) {
+    .builds {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .build,
+    .build-poster img,
+    .build-arrow {
+      transition: none;
+    }
+    .build:hover,
+    .build:focus-within {
+      transform: none;
+    }
+    .build:hover .build-poster img,
+    .build:hover .build-arrow {
+      transform: none;
+    }
+    .build-clip {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Clips are decoration: the poster and copy already say what each build is.
+  // Nothing loads until a card is hovered, focused or scrolled into view.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const show = (v: HTMLVideoElement, loop: boolean) => {
+    v.loop = loop;
+    v.currentTime = 0;
+    v.play().then(
+      () => v.classList.add('is-playing'),
+      () => v.classList.remove('is-playing'),
+    );
+  };
+
+  const hide = (v: HTMLVideoElement) => {
+    v.pause();
+    v.classList.remove('is-playing');
+  };
+
+  const cards = document.querySelectorAll<HTMLElement>('#playground .build');
+
+  if (!reduced.matches) {
+    if (canHover.matches) {
+      // Mouse: loop while hovered or focused, back to the poster after.
+      cards.forEach((card) => {
+        const v = card.querySelector<HTMLVideoElement>('.build-clip');
+        if (!v) return;
+        card.addEventListener('mouseenter', () => show(v, true));
+        card.addEventListener('mouseleave', () => hide(v));
+        card.addEventListener('focusin', () => show(v, true));
+        card.addEventListener('focusout', () => hide(v));
+      });
+    } else {
+      // Touch: play each clip once when most of the card is on screen, then
+      // settle back on the poster. Short and finite, so no pause control.
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const v = e.target.querySelector<HTMLVideoElement>('.build-clip');
+            io.unobserve(e.target);
+            if (!v) return;
+            v.addEventListener('ended', () => v.classList.remove('is-playing'), { once: true });
+            show(v, false);
+          });
+        },
+        { threshold: 0.6 },
+      );
+      cards.forEach((card) => io.observe(card));
+    }
+  }
+</script>
