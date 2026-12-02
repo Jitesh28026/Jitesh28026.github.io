@@ -1,0 +1,22 @@
+---
+// "What does a designer do?" A scroll-built drawing of a bridge. Reachable
+// by URL only for now; not linked from the navbar.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import BridgeScene from '../components/bridge/BridgeScene.astro';
+import BridgeOutro from '../components/bridge/BridgeOutro.astro';
+---
+
+<BaseLayout
+  title="What does a designer do? · Jitesh Thakker"
+  description="A scroll-built drawing of how Jitesh Thakker, product designer, approaches problems: find what stands in the way, then design the way across."
+>
+  <Navbar />
+  <main>
+    <BridgeScene />
+    <BridgeOutro />
+  </main>
+  <script>
+    import '../scripts/bridge';
+  </script>
+</BaseLayout>

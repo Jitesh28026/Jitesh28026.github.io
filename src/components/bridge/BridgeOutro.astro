@@ -1,0 +1,49 @@
+---
+// Outro for /what-does-a-designer-do: a quiet break after the pinned
+// drawing, then the bridge back to the case studies.
+const links = [
+  { href: '/#work', label: 'See the work', solid: true },
+  { href: '/#contact', label: 'Say hello', solid: false },
+];
+---
+
+<div class="ah-quiet-break" aria-hidden="true"></div>
+
+<section class="after" id="after" aria-labelledby="after-h">
+  <div class="wrap">
+    <div>
+      <span class="br-label">/ Next</span>
+      <h2 id="after-h" class="br-heading">Designing the <span class="br-muted">way forward.</span></h2>
+    </div>
+    <div>
+      <p>That's how I approach product work: find what's actually in the way, then design the way across. My case studies show it on real problems, from enterprise data tools to approval flows.</p>
+      <div class="br-links">
+        {links.map((l) => <a class:list={['br-btn', { solid: l.solid }]} href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* legacy.css pads and borders every section */
+  .after { --pad: clamp(12px, 2vw, 24px); padding: 0 var(--pad); border-top: 0; background: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 64px) clamp(80px, 12vh, 140px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+
+  .br-label { display: inline-block; font-family: 'DM Mono', monospace; font-weight: 500; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: .9rem; }
+  .br-heading { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: .98; color: var(--text-primary); font-size: clamp(2.8rem, 1.6rem + 4.4vw, 5.6rem); }
+  .br-heading .br-muted { display: block; color: var(--accent); font-style: italic; font-weight: 400; }
+  p { color: var(--text-secondary); max-width: 42ch; font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.8em; letter-spacing: .01em; }
+
+  .br-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .br-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; font-family: 'DM Mono', monospace; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--border-muted); color: var(--text-primary); background: transparent; transition: transform .35s ease, border-color .35s ease, background .35s ease, color .35s ease; }
+  .br-btn.solid { background: var(--accent); color: #0d0d0d; border-color: var(--accent); font-weight: 500; }
+  .br-btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); background: rgba(200, 169, 110, .08); }
+  .br-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 700px), (max-aspect-ratio: 3/4) {
+    .wrap { grid-template-columns: 1fr; align-items: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .br-btn { transition: none; }
+  }
+</style>

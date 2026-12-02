@@ -1,0 +1,330 @@
+---
+// The pinned, scroll-built drawing for /what-does-a-designer-do. Two
+// drawings of one river: a side elevation for landscape screens and a plan
+// view for portrait ones. Scroll progress drives both through the data-draw
+// / data-fade / data-out attributes (see src/scripts/bridge.ts). With no JS
+// everything simply renders fully drawn.
+import { stages, titleBlockBefore, titleBlockAfter } from '../../data/bridge';
+
+const total = stages.length;
+const first = stages[0];
+---
+
+<a class="skip" href="#after">Skip the drawing</a>
+
+<section class="scene" id="scene" data-bridge aria-labelledby="t0">
+  <div class="sheet">
+    <div class="frame">
+      <div class="draw" aria-hidden="true">
+        <!-- Elevation: the river seen from the side -->
+        <svg class="elev" viewBox="0 70 1200 580" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="br-eh" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V11" stroke="#2d2a24" stroke-width="1.1"/></pattern>
+            <clipPath id="br-eland"><path d="M-900 230H360L384 262L398 340L410 420L412 440C480 520 720 520 788 440L790 420L802 340L816 262L840 230H2100V800H-900Z"/></clipPath>
+            <mask id="br-eband" maskUnits="userSpaceOnUse" x="-900" y="100" width="3000" height="800"><path d="M-900 230H360L384 262L398 340L410 420L412 440C480 520 720 520 788 440L790 420L802 340L816 262L840 230H2100" fill="none" stroke="#fff" stroke-width="110"/></mask>
+            <pattern id="br-ec" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8M0 0H8" stroke="#9b958a" stroke-width=".7"/></pattern>
+            <pattern id="br-es" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#6f6a61"/><circle cx="6.5" cy="6.5" r=".9" fill="#6f6a61"/></pattern>
+          </defs>
+          <g class="cam">
+            <g clip-path="url(#br-eland)" mask="url(#br-eband)" data-fade=".06 .14"><rect x="-900" y="200" width="3000" height="600" fill="url(#br-eh)"/></g>
+            <path class="ln" d="M-900 230H360L384 262L398 340L410 420L412 440C480 520 720 520 788 440L790 420L802 340L816 262L840 230H2100" data-draw="0 .1"/>
+            <path class="ln" d="M408 410H792" style="stroke-width:.9" data-draw=".04 .1"/>
+            <path class="thin" d="M450 428H530M610 428H700M480 448H560M640 448H730M540 468H620" data-draw=".07 .12"/>
+
+            <!-- constraints -->
+            <g class="ann" data-out=".62 .78 .22">
+              <path class="thin" d="M360 224V156M840 224V156M360 170H840M352 178L368 162M832 178L848 162" data-draw=".16 .2"/>
+              <text class="lbl" x="600" y="160" text-anchor="middle" data-fade=".18 .22">DISTANCE</text>
+
+              <g class="thin" style="stroke:#9b958a"><path d="M448 432H486M480 427L486 432L480 437M560 452H598M592 447L598 452L592 457M676 432H714M708 427L714 432L708 437" data-draw=".18 .22"/></g>
+              <path class="thin" d="M466 432L330 470H246" data-draw=".2 .24"/>
+              <text class="lbl" x="240" y="475" text-anchor="end" data-fade=".22 .25">COMPLEXITY</text>
+
+              <rect x="490" y="312" width="220" height="98" fill="none" stroke="#6f6a61" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" data-draw=".21 .25"/>
+              <text class="lbl note" x="498" y="402" data-fade=".23 .26">clearance</text>
+              <path class="thin" d="M710 330L860 296H932" data-draw=".23 .26"/>
+              <text class="lbl" x="940" y="301" data-fade=".25 .28">LIMITATIONS</text>
+
+              <path d="M412 440C480 520 720 520 788 440L828 560C730 610 470 610 372 560Z" fill="url(#br-es)" opacity=".55" data-fade=".24 .3"/>
+              <path class="thin" d="M372 560C470 610 730 610 828 560" stroke-dasharray="3 4" data-draw=".24 .29"/>
+              <path class="thin" d="M540 498V630M660 498V630" stroke-dasharray="1 4" data-draw=".25 .3"/>
+              <circle cx="540" cy="494" r="4" fill="none" stroke="#9b958a" vector-effect="non-scaling-stroke" data-draw=".25 .28"/>
+              <circle cx="660" cy="494" r="4" fill="none" stroke="#9b958a" vector-effect="non-scaling-stroke" data-draw=".25 .28"/>
+              <path class="thin" d="M664 580L860 604H932" data-draw=".27 .3"/>
+              <text class="lbl" x="940" y="609" data-fade=".28 .31">UNIDENTIFIED PROBLEMS</text>
+              <text class="lbl note" x="940" y="629" data-fade=".29 .32">soft ground under the river</text>
+            </g>
+
+            <!-- setting out -->
+            <g data-out=".72 .8 .12">
+              <path class="cons" d="M600 96V640M300 230H900" data-draw=".36 .4"/>
+              <path class="cons" d="M362 411L402 366Q600 144 798 366L838 411" data-draw=".38 .44"/>
+            </g>
+
+            <!-- the bridge -->
+            <g>
+              <path class="bld light" d="M404 350L404 386L364 398L350 354Z" data-draw=".42 .5"/>
+              <path class="bld light" d="M796 350L796 386L836 398L850 354Z" data-draw=".42 .5"/>
+              <path d="M404 350L404 386L364 398L350 354ZM796 350L796 386L836 398L850 354Z" fill="url(#br-ec)" data-fade=".48 .54"/>
+
+              <path class="bld heavy" d="M402 372Q501 260 600 260" data-draw=".48 .62"/>
+              <path class="bld heavy" d="M798 372Q699 260 600 260" data-draw=".48 .62"/>
+              <path class="bld" d="M402 360Q501 250 600 250" data-draw=".49 .62"/>
+              <path class="bld" d="M798 360Q699 250 600 250" data-draw=".49 .62"/>
+
+              <path class="bld light" d="M440 321.8V236" data-draw=".6 .63"/>
+              <path class="bld light" d="M760 321.8V236" data-draw=".6 .63"/>
+              <path class="bld light" d="M480 290.4V236" data-draw=".61 .64"/>
+              <path class="bld light" d="M720 290.4V236" data-draw=".61 .64"/>
+              <path class="bld light" d="M520 268V236" data-draw=".62 .65"/>
+              <path class="bld light" d="M680 268V236" data-draw=".62 .65"/>
+              <path class="bld light" d="M560 254.5V236" data-draw=".63 .66"/>
+              <path class="bld light" d="M640 254.5V236" data-draw=".63 .66"/>
+
+              <path class="bld heavy" d="M344 224H600" data-draw=".64 .74"/>
+              <path class="bld heavy" d="M856 224H600" data-draw=".64 .74"/>
+              <path class="bld" d="M344 236H600" data-draw=".64 .74"/>
+              <path class="bld" d="M856 236H600" data-draw=".64 .74"/>
+              <path class="bld light" d="M352 208H848M352 208V224M384 208V224M416 208V224M448 208V224M480 208V224M512 208V224M544 208V224M576 208V224M608 208V224M640 208V224M672 208V224M704 208V224M736 208V224M768 208V224M800 208V224M832 208V224M848 208V224" data-draw=".7 .76"/>
+            </g>
+
+            <text class="dsg" x="600" y="352" text-anchor="middle" data-fade=".76 .82">DESIGN</text>
+            <path class="thin" d="M600 330V266" style="stroke:#c8a96e" data-draw=".77 .83"/>
+
+            <path class="trail" d="M344 216H344" stroke="#c8a96e" stroke-width="1.4" fill="none" opacity="0"/>
+            <circle class="trav" cx="344" cy="216" r="4.5" fill="#c8a96e" opacity="0"/>
+
+            <!-- the two places -->
+            <circle class="bub" cx="170" cy="122" r="21" vector-effect="non-scaling-stroke" data-draw=".08 .12"/>
+            <text class="bubt" x="170" y="123" data-fade=".1 .13">A</text>
+            <path class="thin" d="M170 143V226" data-draw=".1 .14"/>
+            <text class="lbl pt" x="206" y="114" data-fade=".11 .15">POINT A</text>
+            <text class="lbl where" x="206" y="138" data-fade=".11 .15">Where we are</text>
+
+            <circle class="bub" cx="1030" cy="122" r="21" vector-effect="non-scaling-stroke" data-draw=".08 .12"/>
+            <text class="bubt" x="1030" y="123" data-fade=".1 .13">B</text>
+            <path class="thin" d="M1030 143V226" data-draw=".1 .14"/>
+            <text class="lbl pt" x="994" y="114" text-anchor="end" data-fade=".11 .15">POINT B</text>
+            <text class="lbl where" x="994" y="138" text-anchor="end" data-fade=".11 .15">Where we want to be</text>
+          </g>
+        </svg>
+
+        <!-- Plan: the same river seen from above, for portrait screens -->
+        <svg class="plan" viewBox="0 30 400 540" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="br-ph" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#2d2a24" stroke-width="1"/></pattern>
+            <clipPath id="br-pland"><path d="M-300 172C-200 182 -80 166 0 176C70 168 130 184 200 178S330 170 400 180C500 190 600 168 700 176V-200H-300Z"/><path d="M-300 404C-200 396 -80 410 0 402C80 410 140 396 200 402S320 410 400 398C500 390 600 408 700 400V900H-300Z"/></clipPath>
+            <mask id="br-pband" maskUnits="userSpaceOnUse" x="-300" y="-200" width="1000" height="1100"><path d="M-300 172C-200 182 -80 166 0 176C70 168 130 184 200 178S330 170 400 180C500 190 600 168 700 176M-300 404C-200 396 -80 410 0 402C80 410 140 396 200 402S320 410 400 398C500 390 600 408 700 400" fill="none" stroke="#fff" stroke-width="64"/></mask>
+            <pattern id="br-pc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#9b958a" stroke-width=".6"/></pattern>
+            <pattern id="br-ps" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#6f6a61"/><circle cx="6" cy="6" r=".8" fill="#6f6a61"/></pattern>
+          </defs>
+          <g class="cam">
+            <g clip-path="url(#br-pland)" mask="url(#br-pband)" data-fade=".06 .14"><rect x="-300" y="-100" width="1000" height="800" fill="url(#br-ph)"/></g>
+            <path class="ln" d="M-300 172C-200 182 -80 166 0 176C70 168 130 184 200 178S330 170 400 180C500 190 600 168 700 176" data-draw="0 .1"/>
+            <path class="ln" d="M-300 404C-200 396 -80 410 0 402C80 410 140 396 200 402S320 410 400 398C500 390 600 408 700 400" data-draw="0 .1"/>
+            <path class="thin" d="M30 214H120M250 206H350M60 380H160M240 386H340" data-draw=".07 .12"/>
+
+            <g class="ann" data-out=".62 .78 .22">
+              <path class="thin" d="M14 178H40M14 402H40M24 178V402M17 185L31 171M17 409L31 395" data-draw=".16 .2"/>
+              <text class="lbl" transform="translate(16 290) rotate(-90)" text-anchor="middle" data-fade=".18 .22">DISTANCE</text>
+
+              <path class="thin" d="M0 236H400M0 344H400" stroke-dasharray="4 4" data-draw=".19 .23"/>
+              <text class="lbl" x="44" y="230" data-fade=".21 .24">LIMITATIONS</text>
+              <text class="lbl note" x="44" y="360" data-fade=".22 .25">navigation channel</text>
+
+              <g class="thin" style="stroke:#9b958a"><path d="M262 276H312M306 271L312 276L306 281M60 304H110M104 299L110 304L104 309" data-draw=".2 .24"/></g>
+              <text class="lbl" x="390" y="264" text-anchor="end" data-fade=".22 .25">COMPLEXITY</text>
+
+              <ellipse cx="200" cy="290" rx="76" ry="40" fill="url(#br-ps)" opacity=".6" data-fade=".24 .3"/>
+              <ellipse cx="200" cy="290" rx="76" ry="40" fill="none" stroke="#6f6a61" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" data-draw=".24 .29"/>
+              <g fill="none" stroke="#9b958a" vector-effect="non-scaling-stroke"><circle cx="176" cy="290" r="5" data-draw=".25 .28"/><circle cx="224" cy="290" r="5" data-draw=".25 .28"/><path d="M172 286L180 294M180 286L172 294M220 286L228 294M228 286L220 294" data-draw=".26 .29"/></g>
+              <path class="thin" d="M262 312L330 330" data-draw=".27 .3"/>
+              <text class="lbl" x="390" y="324" text-anchor="end" data-fade=".28 .31">UNIDENTIFIED</text>
+              <text class="lbl" x="390" y="341" text-anchor="end" data-fade=".28 .31">PROBLEMS</text>
+            </g>
+
+            <g data-out=".72 .8 .12">
+              <path class="cons" d="M200 80V520M140 178H260M140 402H260" data-draw=".36 .42"/>
+            </g>
+
+            <g>
+              <path class="bld light" d="M180 160H220V194H180Z" data-draw=".42 .5"/>
+              <path class="bld light" d="M180 386H220V420H180Z" data-draw=".42 .5"/>
+              <path d="M180 160H220V194H180ZM180 386H220V420H180Z" fill="url(#br-pc)" data-fade=".48 .54"/>
+              <path class="hid" d="M191 194V386M209 194V386" data-draw=".5 .62"/>
+              <path class="bld heavy" d="M184 136V290" data-draw=".64 .74"/>
+              <path class="bld heavy" d="M184 444V290" data-draw=".64 .74"/>
+              <path class="bld heavy" d="M216 136V290" data-draw=".64 .74"/>
+              <path class="bld heavy" d="M216 444V290" data-draw=".64 .74"/>
+              <path class="bld light" d="M189 136V444M211 136V444M184 178H216M184 290H216M184 402H216" data-draw=".7 .76"/>
+            </g>
+
+            <text class="dsg" x="228" y="226" data-fade=".76 .82">DESIGN</text>
+
+            <path class="trail" d="M200 136V136" stroke="#c8a96e" stroke-width="1.4" fill="none" opacity="0"/>
+            <circle class="trav" cx="200" cy="136" r="4" fill="#c8a96e" opacity="0"/>
+
+            <circle class="bub" cx="104" cy="82" r="17" vector-effect="non-scaling-stroke" data-draw=".08 .12"/>
+            <text class="bubt" x="104" y="83" data-fade=".1 .13">A</text>
+            <text class="lbl pt" x="130" y="76" data-fade=".11 .15">POINT A</text>
+            <text class="lbl where" x="130" y="95" data-fade=".11 .15">Where we are</text>
+
+            <circle class="bub" cx="104" cy="494" r="17" vector-effect="non-scaling-stroke" data-draw=".08 .12"/>
+            <text class="bubt" x="104" y="495" data-fade=".1 .13">B</text>
+            <text class="lbl pt" x="130" y="488" data-fade=".11 .15">POINT B</text>
+            <text class="lbl where" x="130" y="507" data-fade=".11 .15">Where we want to be</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="foot">
+        <div>
+          <ol class="stages">
+            {stages.map((s, i) => {
+              const Tag = i === 0 ? 'h1' : 'h2';
+              return (
+                <li class:list={['br-stage', { 'is-active': i === 0 }]}>
+                  <span class="br-label">/ {s.n} {s.label}</span>
+                  <Tag id={i === 0 ? 't0' : undefined} class="br-heading">
+                    {s.heading}{s.headingMuted && ' '}{s.headingMuted && <span class="br-muted">{s.headingMuted}</span>}
+                  </Tag>
+                  <p>{s.copy}</p>
+                  {i === 0 && <span class="cue" aria-hidden="true"><i></i>Scroll to build it</span>}
+                </li>
+              );
+            })}
+          </ol>
+          <div class="mobnav">
+            <span><b data-sheetname>Sheet 1 of {total}</b>&nbsp;&nbsp;<span data-sheetsub>{first?.title}</span></span>
+            <div class="sheetnav">
+              <button type="button" data-prev aria-label="Previous sheet">&lsaquo;</button>
+              <button type="button" data-next aria-label="Next sheet">&rsaquo;</button>
+            </div>
+          </div>
+        </div>
+
+        <dl class="br-block" aria-label="Drawing title block">
+          {titleBlockBefore.map((r) => <div><dt>{r.term}</dt><dd>{r.value}</dd></div>)}
+          <div><dt>Sheet</dt><dd class="sheetnav"><button type="button" data-prev aria-label="Previous sheet">&lsaquo;</button><span data-sheetnum>1 of {total}</span><button type="button" data-next aria-label="Next sheet">&rsaquo;</button></dd></div>
+          <div><dt>Title</dt><dd data-sheettitle>{first?.title}</dd></div>
+          {titleBlockAfter.map((r) => <div><dt>{r.term}</dt><dd>{r.value}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skip,
+  .scene {
+    --pad: clamp(12px, 2vw, 24px);
+  }
+
+  /* global.css sets overflow-x: hidden on body as well as html, which makes
+     body a scroll container and stops the sheet from pinning. clip keeps
+     the sideways guard without creating one. Only on this route. */
+  :global(body:has(section[data-bridge])) {
+    overflow-x: clip;
+  }
+
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: var(--pad); top: -60px; padding: 10px 14px; background: var(--accent); color: #0d0d0d; z-index: 10000; text-decoration: none; font-family: 'DM Mono', monospace; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+  .skip:focus { top: var(--pad); }
+
+  .br-label { display: inline-block; font-family: 'DM Mono', monospace; font-weight: 500; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: .9rem; }
+  .br-heading { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.02; color: var(--text-primary); }
+  .br-heading .br-muted { display: block; color: var(--accent); font-style: italic; font-weight: 400; }
+
+  /* the pinned drawing sheet; legacy.css pads and borders every section */
+  .scene { position: relative; height: 560vh; padding: 0; border-top: 0; background: none; }
+  .sheet { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--pad); display: flex; }
+  .frame { position: relative; flex: 1; overflow: hidden; border: 1px solid var(--border-muted); display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding-top: 64px; }
+  .draw { min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 clamp(8px, 3vw, 48px); }
+  .draw svg { width: 100%; height: 100%; max-width: 1180px; display: block; overflow: visible; }
+  .draw .plan { display: none; }
+
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; padding: 0 clamp(16px, 2.4vw, 32px) clamp(16px, 2.2vw, 28px); }
+  .stages { list-style: none; display: grid; max-width: 48ch; }
+  .br-stage { grid-area: 1/1; opacity: 0; transform: translateY(12px); transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+  .br-stage.is-active { opacity: 1; transform: none; pointer-events: auto; }
+  .br-stage .br-label { margin-bottom: .7rem; }
+  .br-stage h1 { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.4rem); margin-bottom: .35em; line-height: .98; }
+  .br-stage h2 { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem); margin-bottom: .35em; }
+  .br-stage p { font-size: clamp(.98rem, .9rem + .3vw, 1.1rem); color: var(--text-secondary); line-height: 1.7; max-width: 44ch; letter-spacing: .01em; }
+  .cue { display: inline-flex; align-items: center; gap: 10px; margin-top: 1.1em; font-family: 'DM Mono', monospace; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-secondary); }
+  .cue i { display: block; width: 1px; height: 22px; background: var(--border); }
+
+  .br-block { display: grid; grid-template-columns: auto auto; border: 1px solid var(--border-muted); min-width: 300px; }
+  .br-block > div { padding: 8px 14px; border-right: 1px solid var(--border-muted); border-bottom: 1px solid var(--border-muted); }
+  .br-block > div:nth-child(2n) { border-right: 0; }
+  .br-block > div:nth-last-child(-n+2) { border-bottom: 0; }
+  .br-block dt { font-family: 'DM Mono', monospace; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-secondary); line-height: 1.4; }
+  .br-block dd { font-size: .86rem; font-weight: 600; color: var(--text-primary); line-height: 1.4; letter-spacing: .01em; }
+  .sheetnav { display: flex; align-items: center; gap: 6px; }
+  .sheetnav button { appearance: none; background: none; border: 1px solid var(--border-muted); color: var(--text-primary); width: 30px; height: 30px; font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; }
+  .sheetnav button:hover { border-color: var(--accent); color: var(--accent); }
+  .sheetnav span { min-width: 4.2em; text-align: center; }
+
+  /* drawing type and line weights */
+  .lbl { font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .12em; fill: var(--text-secondary); paint-order: stroke; stroke: #0d0d0d; stroke-width: 7px; stroke-linejoin: round; }
+  .lbl.pt { fill: var(--accent); font-size: 13px; letter-spacing: .16em; }
+  .lbl.note { font-family: 'Manrope', sans-serif; font-style: italic; font-size: 14px; letter-spacing: 0; }
+  .lbl.where { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -.01em; fill: var(--text-primary); }
+  .bub { fill: #0d0d0d; stroke: var(--border); stroke-width: 1; }
+  .bubt { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; fill: var(--text-primary); text-anchor: middle; dominant-baseline: central; letter-spacing: .01em; }
+  .dsg { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 20px; letter-spacing: .42em; fill: var(--accent); paint-order: stroke; stroke: #0d0d0d; stroke-width: 8px; }
+  .ln { fill: none; stroke: #9b958a; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+  .thin { fill: none; stroke: #57524a; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .ann .thin { stroke: #6f6a61; }
+  .cons { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 10 6 2 6; vector-effect: non-scaling-stroke; }
+  .bld { fill: none; stroke: #9b958a; stroke-width: 1.7; stroke-linecap: butt; }
+  .bld.heavy { stroke-width: 2.4; }
+  .bld.light { stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .hid { fill: none; stroke: #9b958a; stroke-width: 1.2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+
+  .mobnav { display: none; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-muted); padding-top: 10px; font-family: 'DM Mono', monospace; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+  .mobnav b { font-weight: 500; color: var(--accent); }
+
+  /* phones and tall screens: plan view */
+  @media (max-width: 700px), (max-aspect-ratio: 3/4) {
+    .draw .elev { display: none; }
+    .draw .plan { display: block; }
+    .scene { height: 500vh; }
+    .frame { padding-top: 56px; }
+    .draw { padding: 4px 0 0; }
+    .foot { grid-template-columns: 1fr; gap: 12px; }
+    .br-block { display: none; }
+    .mobnav { display: flex; }
+    .br-stage h1 { font-size: clamp(2.1rem, 1.3rem + 4vw, 3.2rem); }
+    .br-stage h2 { font-size: clamp(1.6rem, 1.1rem + 2.6vw, 2.2rem); }
+    .br-stage p { font-size: .98rem; line-height: 1.6; }
+    .lbl { font-size: 11.5px; letter-spacing: .1em; stroke-width: 6px; }
+    .lbl.pt { font-size: 11.5px; }
+    .lbl.where { font-size: 15px; }
+    .lbl.note { font-size: 12.5px; }
+    .bubt { font-size: 15px; }
+    .dsg { font-size: 15px; letter-spacing: .36em; }
+  }
+  @media (max-height: 540px) and (min-aspect-ratio: 3/4) {
+    .br-block { display: none; }
+    .frame { padding-top: 52px; }
+    .br-stage h1 { font-size: 2rem; }
+    .br-stage h2 { font-size: 1.5rem; }
+    .br-stage p { font-size: .92rem; }
+    .cue, .br-stage .br-label { display: none; }
+  }
+
+  /* reduced motion: one finished drawing, all the words */
+  @media (prefers-reduced-motion: reduce) {
+    .scene { height: auto; }
+    .sheet { position: relative; height: auto; min-height: 100svh; }
+    .draw { min-height: 52vh; }
+    .stages { max-width: none; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+    .br-stage { grid-area: auto; opacity: 1; transform: none; transition: none; }
+    .br-stage h1 { font-size: 2rem; }
+    .br-stage h2 { font-size: 1.5rem; }
+    .sheetnav, .mobnav, .cue { display: none; }
+    .foot { grid-template-columns: 1fr; }
+    .br-block { display: none; }
+  }
+</style>
