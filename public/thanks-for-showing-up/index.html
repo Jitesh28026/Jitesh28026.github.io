@@ -112,17 +112,17 @@ body:not([data-v=his]) #endHis,body:not([data-v=hers]) #endHer{display:none}
 #endHis .loop{color:var(--his)}#endHer .loop{color:var(--her)}
 .loop .cur{display:inline-block;width:.5em;height:1em;margin-left:4px;vertical-align:-.14em;background:currentColor;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.credit{margin:18px 0 0!important;font-size:13px!important;color:var(--dim)!important}
+.credit{margin:14px 0 0!important;font-size:11px!important;color:var(--dim)!important;opacity:.55}
 .credit a{color:inherit;text-underline-offset:3px}
 #opening .credit{margin-top:22px!important}
-@media (min-width:900px){#music{font-size:18px;min-height:52px;padding:0 18px;top:24px;right:28px}.credit{font-size:15px!important}}
+@media (min-width:900px){#music{font-size:18px;min-height:52px;padding:0 18px;top:24px;right:28px}.credit{font-size:12px!important}}
 @media (max-width:600px){#music{padding:0 12px;font-size:14px}#chap{max-width:calc(100% - 160px)}}
 </style>
 </head>
 <body data-v="open">
 <div id="loader" role="status" aria-live="polite"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Setting up the evening</p></div>
 <audio id="bgm" src="/thanks-for-showing-up/where-dreams-drift.mp3" loop preload="auto"></audio>
-<button id="music" type="button" aria-pressed="true" aria-label="Music is on. Turn music off"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Music on</span></button>
+<button id="music" type="button" title="Where Dreams Drift by Ketsa, CC BY" aria-pressed="true" aria-label="Music is on. Turn music off"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Music on</span></button>
 <canvas id="film" role="img" aria-label="Pixel scenes of one evening, played by scrolling"></canvas>
 
 <div id="chap" aria-live="polite"></div>
@@ -132,7 +132,6 @@ body:not([data-v=his]) #endHis,body:not([data-v=hers]) #endHer{display:none}
   <h1 id="oh" class="sr">A good evening.</h1>
   <p>Two people, different expectations. Scroll to play it, and switch sides at any moment.</p>
   <div class="go"><button class="h" data-go="his">▶ His side</button><button class="r" data-go="hers">▶ Her side</button></div>
-  <p class="credit">Music: <a href="https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/where-dreams-drift" target="_blank" rel="noopener">Where Dreams Drift</a> by Ketsa, CC BY</p>
 </section>
 
 <section class="endc" id="endHer" aria-live="polite">
